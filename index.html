@@ -116,6 +116,9 @@
   .mock .opts span:nth-child(2){animation-delay:.6s}.mock .opts span:nth-child(3){animation-delay:1.2s}.mock .opts span:nth-child(4){animation-delay:1.8s}
   @keyframes pulse{50%{background:#f3c4d3}}
   .pitch{position:absolute;inset:0;background:linear-gradient(15deg,rgba(18,44,36,.92) 0%,rgba(18,44,36,.55) 38%,rgba(18,44,36,0) 70%),url(img/conlocal-cafe.jpg) 62% 45%/cover,#1f4a3d;transition:background-position 1.2s;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff}
+  .pitch.soft{background:linear-gradient(180deg,rgba(236,218,226,1) 16%,rgba(236,218,226,0) 34%),linear-gradient(90deg,rgba(253,244,246,.88) 0%,rgba(253,244,246,.55) 34%,rgba(253,244,246,0) 52%),url(img/softsimple-pastell.jpg) right -30px bottom 0/auto 82% no-repeat,linear-gradient(100deg,#f3ddd6,#ead8e2 55%,#dfd3ea);color:#4a3247}
+  .pitch.soft b{font-size:54px}
+  .pitch.soft b em{font-style:italic;color:#b9718f}
   .pitch b{font-family:Fraunces,serif;font-weight:300;font-size:64px;line-height:.9}
   .pitch small{letter-spacing:.3em;text-transform:uppercase;font-size:11px;opacity:.8;margin-top:10px}
 
@@ -188,7 +191,7 @@
   .making h3{font-family:Fraunces,serif;font-weight:400;font-size:26px;margin:8px 0 12px}
   .making p{line-height:1.65;color:#4c424c;margin-bottom:16px}
 </style>
-<meta name="build" content="1797791256">
+<meta name="build" content="1797791466">
 <script>
 /* Neue Version da? GitHub speichert Seiten 10 Min. im Browser. Ist online eine neuere
    Version, wird diese Seite einmal frisch geladen. */
@@ -259,8 +262,7 @@ fetch(location.href,{cache:'reload'}).then(function(){location.reload()})}}).cat
       </div>
     </article>
     <article class="proj glass tilt rv">
-      <div class="vis"><div class="mock"><div class="scr"><div class="dots"><i></i><i></i><i></i></div><div class="q">Welcher Hauttyp bist du?</div>
-        <div class="opts"><span>Mischhaut</span><span>Empfindlich</span><span>Trocken</span><span>Fettig</span></div></div></div></div>
+      <div class="vis"><div class="pitch soft"><b>Soft &amp;<br><em>Simple</em></b><small>Weniger ist mehr.</small></div></div>
       <div class="body">
         <div class="meta">Schulprojekt · 12. Klasse · Informatik</div>
         <h3>Soft &amp; Simple: Skincare-Guide</h3>
