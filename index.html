@@ -45,6 +45,9 @@
                radial-gradient(circle at 70% 80%,var(--c2),transparent 70%),linear-gradient(140deg,var(--c1),var(--c2));
     box-shadow:inset -18px -24px 40px rgba(80,40,90,.18),inset 14px 16px 30px rgba(255,255,255,.6),0 30px 60px -20px var(--glow);
     animation:morph var(--d) ease-in-out infinite alternate,bob calc(var(--d)*.7) ease-in-out infinite alternate}
+  .blob .shape{background:url(img/glass-blob.png) center/112% no-repeat;box-shadow:none;border-radius:0;
+    filter:hue-rotate(var(--h,0deg)) saturate(1.15) drop-shadow(0 26px 30px color-mix(in srgb,var(--glow) 55%,transparent));
+    transform-origin:50% 55%;animation:bob calc(var(--d)*.7) ease-in-out infinite alternate}
   .blob .label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
     font-family:Fraunces,serif;font-size:19px;font-style:italic;color:#fff;text-shadow:0 1px 12px rgba(80,40,90,.35);transition:letter-spacing .4s}
   .blob .tick{position:absolute;right:12%;top:12%;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--rose);font-size:13px;
@@ -350,19 +353,19 @@
     <div class="meta">Making-of</div>
     <h3>So ist diese Website entstanden</h3>
     <p>Idee, Aufbau, Inhalte und Design-Entscheidungen sind von mir. Beim Programmieren habe ich mit KI gearbeitet, so wie man heute im Marketing eben mit KI arbeitet: Ich gebe die Richtung vor, prüfe jedes Ergebnis und passe es an, bis es zu mir passt.</p>
-    <div class="tags"><span>Claude · Code &amp; Umsetzung</span><span>HTML · CSS · JavaScript</span></div>
+    <div class="tags"><span>Claude · Code &amp; Umsetzung</span><span>Higgsfield · Glasblasen</span><span>HTML · CSS · JavaScript</span></div>
     <a class="cta soft" href="https://github.com/sarahalhadid/sarahalhadid.github.io" target="_blank" rel="noopener">Entstehung auf GitHub ansehen ↗</a>
   </div>
 </template>
 
 <script>
 const S=[
-  {key:"ueber",label:"Über mich",x:22,y:28,s:200,c1:"#f6c4d2",c2:"#c99bd8",glow:"#d6a2c9",bg:"linear-gradient(160deg,#fdf0f4,#f1e6f8)"},
-  {key:"projekte",label:"Projekte",x:76,y:24,s:230,c1:"#ffd7c2",c2:"#f19fae",glow:"#f2a7a7",bg:"linear-gradient(160deg,#fff4ee,#fbe6ea)"},
-  {key:"erfahrung",label:"Erfahrung",x:16,y:74,s:210,c1:"#cfe6f7",c2:"#a99be6",glow:"#a9b4e6",bg:"linear-gradient(160deg,#eef5fc,#ece8fa)"},
-  {key:"skills",label:"Skills",x:50,y:84,s:170,c1:"#fbe5b9",c2:"#f3b8c6",glow:"#f3c2a8",bg:"linear-gradient(160deg,#fff8ea,#fdecf0)"},
-  {key:"zertifikate",label:"Zertifikate",x:84,y:72,s:190,c1:"#d9f1e4",c2:"#9fc8e8",glow:"#9fd0d6",bg:"linear-gradient(160deg,#eff9f4,#e8f1fa)"},
-  {key:"kontakt",label:"Kontakt",x:58,y:14,s:140,c1:"#fbe0ee",c2:"#e8b6d6",glow:"#e8b6d6",bg:"linear-gradient(160deg,#fdf2f7,#f4e9f6)"}
+  {key:"ueber",h:"0deg",label:"Über mich",x:22,y:28,s:200,c1:"#f6c4d2",c2:"#c99bd8",glow:"#d6a2c9",bg:"linear-gradient(160deg,#fdf0f4,#f1e6f8)"},
+  {key:"projekte",h:"25deg",label:"Projekte",x:76,y:24,s:230,c1:"#ffd7c2",c2:"#f19fae",glow:"#f2a7a7",bg:"linear-gradient(160deg,#fff4ee,#fbe6ea)"},
+  {key:"erfahrung",h:"-75deg",label:"Erfahrung",x:16,y:74,s:210,c1:"#cfe6f7",c2:"#a99be6",glow:"#a9b4e6",bg:"linear-gradient(160deg,#eef5fc,#ece8fa)"},
+  {key:"skills",h:"45deg",label:"Skills",x:50,y:84,s:170,c1:"#fbe5b9",c2:"#f3b8c6",glow:"#f3c2a8",bg:"linear-gradient(160deg,#fff8ea,#fdecf0)"},
+  {key:"zertifikate",h:"-150deg",label:"Zertifikate",x:84,y:72,s:190,c1:"#d9f1e4",c2:"#9fc8e8",glow:"#9fd0d6",bg:"linear-gradient(160deg,#eff9f4,#e8f1fa)"},
+  {key:"kontakt",h:"-12deg",label:"Kontakt",x:58,y:14,s:140,c1:"#fbe0ee",c2:"#e8b6d6",glow:"#e8b6d6",bg:"linear-gradient(160deg,#fdf2f7,#f4e9f6)"}
 ];
 const $=id=>document.getElementById(id);
 const stage=$('stage'),world=$('world'),content=$('content'),crumbs=$('crumbs'),found=$('found');
@@ -371,7 +374,7 @@ const seen=new Set();let current=null,pushed=false;
 // hero shapes
 const blobs=S.map((s,i)=>{
   const b=document.createElement('button');b.className='blob';b.setAttribute('aria-label',s.label+' öffnen');
-  b.style.cssText=`--x:${s.x}vw;--y:${s.y}vh;--s:${s.s}px;--c1:${s.c1};--c2:${s.c2};--glow:${s.glow};--d:${7+i*1.3}s;--n:${i}`;
+  b.style.cssText=`--x:${s.x}vw;--y:${s.y}vh;--s:${s.s}px;--c1:${s.c1};--c2:${s.c2};--glow:${s.glow};--h:${s.h};--d:${7+i*1.3}s;--n:${i}`;
   b.innerHTML=`<div class="shape"></div><span class="label">${s.label}</span><span class="tick">✓</span>`;
   b.dataset.depth=(0.6+i*0.25).toFixed(2);
   b.onclick=()=>{b.classList.add('press');setTimeout(()=>{b.classList.remove('press');open(s.key,b,true)},140)};
