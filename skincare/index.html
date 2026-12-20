@@ -111,6 +111,15 @@
   @media (max-width:900px){.two,.timeline,.learn,.steps{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.facewrap{display:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}.bottles i{transform:none}}
 </style>
+<meta name="build" content="1797791256">
+<script>
+/* Neue Version da? GitHub speichert Seiten 10 Min. im Browser. Ist online eine neuere
+   Version, wird diese Seite einmal frisch geladen. */
+(function(){var b=document.querySelector('meta[name=build]').content;
+fetch('/version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();
+if(v&&v!==b&&sessionStorage.getItem('reloaded')!==v){sessionStorage.setItem('reloaded',v);
+fetch(location.href,{cache:'reload'}).then(function(){location.reload()})}}).catch(function(){})})();
+</script>
 </head>
 <body>
 <div class="progress" id="progress"></div>

@@ -106,6 +106,15 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<meta name="build" content="1797791256">
+<script>
+/* Neue Version da? GitHub speichert Seiten 10 Min. im Browser. Ist online eine neuere
+   Version, wird diese Seite einmal frisch geladen. */
+(function(){var b=document.querySelector('meta[name=build]').content;
+fetch('/version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();
+if(v&&v!==b&&sessionStorage.getItem('reloaded')!==v){sessionStorage.setItem('reloaded',v);
+fetch(location.href,{cache:'reload'}).then(function(){location.reload()})}}).catch(function(){})})();
+</script>
 </head>
 <body data-type="">
 <header class="top">
