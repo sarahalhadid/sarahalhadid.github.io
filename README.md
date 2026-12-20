@@ -10,7 +10,7 @@ Live: https://sarahalhadid.github.io
 
 ## So ist die Seite entstanden
 Idee, Aufbau, Inhalte und Design-Entscheidungen sind von mir.
-Beim Programmieren habe ich mit KI gearbeitet (Claude), die Glasblasen auf der Startseite
+Beim Programmieren habe ich mit KI gearbeitet (Claude), die Glasblasen und das Conlocal-Bild
 sind mit Higgsfield entstanden. Ich gebe die Richtung vor,
 prüfe jedes Ergebnis und passe es an. Jeder Arbeitsschritt ist im Verlauf dieses Projekts gespeichert.
 
